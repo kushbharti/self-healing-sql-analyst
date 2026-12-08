@@ -1,0 +1,17 @@
+# Versions below are the ones this project was developed and tested with.
+langgraph>=1.2,<2
+langchain-core>=1.9,<2
+langchain-anthropic>=1.9,<2
+langchain-openai>=1.8,<2
+langchain-google-genai>=3
+pydantic>=2.7,<3
+sqlglot>=30,<31
+duckdb>=2.0,<3
+# mcp 2.x renamed FastMCP; this project uses the stable 1.x FastMCP API.
+mcp>=1.30,<2
+rank-bm25>=0.2.2
+scikit-learn>=1.5
+numpy>=1.26
+pandas>=2.2
+streamlit>=1.50,<2
+python-dotenv>=1.0
