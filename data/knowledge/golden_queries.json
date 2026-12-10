@@ -1,0 +1,34 @@
+[
+  {
+    "question": "How many customers signed up in 2024?",
+    "sql": "SELECT COUNT(*) AS customers_signed_up FROM customers WHERE signup_date >= DATE '2024-01-01' AND signup_date < DATE '2025-01-01'"
+  },
+  {
+    "question": "What was the paid revenue in each month of 2024?",
+    "sql": "SELECT strftime(date_trunc('month', invoice_date), '%Y-%m') AS month, SUM(amount) AS paid_revenue FROM invoices WHERE status = 'paid' AND invoice_date >= DATE '2024-01-01' AND invoice_date < DATE '2025-01-01' GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "question": "What is the customer churn rate for August 2025?",
+    "sql": "WITH start_of_month AS (SELECT customer_id, churn_date FROM customers WHERE signup_date < DATE '2025-08-01' AND (churn_date IS NULL OR churn_date >= DATE '2025-08-01')) SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE churn_date >= DATE '2025-08-01' AND churn_date < DATE '2025-09-01') / COUNT(*), 2) AS churn_rate_pct FROM start_of_month"
+  },
+  {
+    "question": "How many active users did we have by plan in the last 30 days?",
+    "sql": "SELECT s.plan, COUNT(DISTINCT e.customer_id) AS active_users FROM product_events e JOIN subscriptions s ON s.customer_id = e.customer_id WHERE e.event_date > DATE '2025-12-31' - 30 AND e.event_date <= DATE '2025-12-31' GROUP BY s.plan ORDER BY active_users DESC"
+  },
+  {
+    "question": "How many customers in Canada are on the Growth plan?",
+    "sql": "SELECT COUNT(*) AS growth_customers_in_canada FROM customers c JOIN subscriptions s ON s.customer_id = c.customer_id WHERE c.country = 'Canada' AND s.plan = 'Growth'"
+  },
+  {
+    "question": "How many high priority tickets are open per country?",
+    "sql": "SELECT c.country, COUNT(*) AS open_high_tickets FROM support_tickets t JOIN customers c ON c.customer_id = t.customer_id WHERE t.status = 'open' AND t.priority = 'high' GROUP BY c.country ORDER BY open_high_tickets DESC"
+  },
+  {
+    "question": "What is the average monthly price of active subscriptions?",
+    "sql": "SELECT ROUND(AVG(monthly_price), 2) AS avg_monthly_price FROM subscriptions WHERE end_date IS NULL"
+  },
+  {
+    "question": "How many customers churned in March 2025, and what was their average lifetime in months?",
+    "sql": "SELECT COUNT(*) AS churned_customers, ROUND(AVG(date_diff('month', signup_date, churn_date)), 1) AS avg_lifetime_months FROM customers WHERE churn_date >= DATE '2025-03-01' AND churn_date < DATE '2025-04-01'"
+  }
+]
